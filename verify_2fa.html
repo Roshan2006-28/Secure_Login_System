@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Verify Identity{% endblock %}
+{% block meta_description %}Enter your authenticator app code to complete sign-in.{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+  <div class="auth-card">
+
+    <div class="auth-card-header">
+      <div class="auth-icon" aria-hidden="true">🛡️</div>
+      <h1>Two-Factor Verification</h1>
+      <p>Enter the 6-digit code from your authenticator app.</p>
+    </div>
+
+    <form id="verify2faForm" method="POST" action="{{ url_for('verify_2fa') }}" novalidate>
+      <div class="form-group">
+        <label class="form-label" for="otpInput">Authentication Code</label>
+        <div class="input-wrapper">
+          <span class="input-icon" aria-hidden="true">🔢</span>
+          <input
+            class="form-input otp-input"
+            type="text"
+            id="otpInput"
+            name="token"
+            placeholder="000 000"
+            inputmode="numeric"
+            autocomplete="one-time-code"
+            maxlength="6"
+            required
+            autofocus
+          >
+        </div>
+        <p style="color:var(--text-muted);font-size:0.75rem;margin-top:6px;">
+          Codes refresh every 30 seconds. Make sure your device clock is correct.
+        </p>
+      </div>
+
+      <button type="submit" id="verify-2fa-btn" class="btn btn-primary mt-2">
+        <span class="btn-text">🔓 Verify &amp; Sign In</span>
+      </button>
+    </form>
+
+    <div class="auth-footer mt-2">
+      <a href="{{ url_for('logout') }}" id="cancel-verify-link">← Cancel &amp; Sign Out</a>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

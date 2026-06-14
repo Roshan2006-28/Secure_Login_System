@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+{% block meta_description %}Your secure SecureAuth dashboard — account overview and security settings.{% endblock %}
+
+{% block content %}
+<div class="page-wrapper">
+  <div class="dashboard-layout">
+
+    <!-- Header -->
+    <header class="dashboard-header">
+      <div class="welcome-badge">Authenticated Session</div>
+      <h1>Hello, {{ user['username'] }} 👋</h1>
+      <p>Your account is secure. Here's your security overview.</p>
+    </header>
+
+    <!-- Info Cards -->
+    <div class="cards-grid">
+
+      <!-- Username card -->
+      <div class="info-card" id="card-username">
+        <div class="card-icon purple" aria-hidden="true">👤</div>
+        <p class="card-label">Username</p>
+        <p class="card-value">{{ user['username'] }}</p>
+      </div>
+
+      <!-- Email card -->
+      <div class="info-card" id="card-email">
+        <div class="card-icon cyan" aria-hidden="true">📧</div>
+        <p class="card-label">Email Address</p>
+        <p class="card-value" style="font-size:0.95rem;word-break:break-all;">{{ user['email'] }}</p>
+      </div>
+
+      <!-- 2FA Status card -->
+      <div class="info-card" id="card-2fa-status">
+        <div class="card-icon {{ 'green' if user['two_fa_enabled'] else 'orange' }}" aria-hidden="true">
+          {{ '🛡️' if user['two_fa_enabled'] else '⚠️' }}
+        </div>
+        <p class="card-label">Two-Factor Auth</p>
+        <p class="card-value">
+          {% if user['two_fa_enabled'] %}
+            <span class="badge badge-enabled">✅ Enabled</span>
+          {% else %}
+            <span class="badge badge-disabled">⚠️ Disabled</span>
+          {% endif %}
+        </p>
+      </div>
+
+      <!-- Member since card -->
+      <div class="info-card" id="card-member-since">
+        <div class="card-icon purple" aria-hidden="true">📅</div>
+        <p class="card-label">Member Since</p>
+        <p class="card-value" style="font-size:0.95rem;">
+          {{ user['created_at'][:10] if user['created_at'] else 'N/A' }}
+        </p>
+      </div>
+
+    </div>
+
+    <!-- Security notice if 2FA is disabled -->
+    {% if not user['two_fa_enabled'] %}
+    <div style="
+      background: rgba(245,158,11,0.08);
+      border: 1px solid rgba(245,158,11,0.25);
+      border-radius: var(--radius-md);
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 2rem;
+    " id="2fa-notice" role="alert">
+      <span style="font-size:20px;flex-shrink:0;">⚠️</span>
+      <div>
+        <p style="font-weight:600;color:#fbbf24;margin-bottom:3px;">Two-Factor Authentication is not enabled</p>
+        <p style="font-size:0.875rem;color:var(--text-secondary);">
+          Enable 2FA to significantly improve your account security. It only takes 30 seconds.
+        </p>
+      </div>
+    </div>
+    {% endif %}
+
+    <!-- Actions -->
+    <div class="action-strip">
+      {% if not user['two_fa_enabled'] %}
+        <a href="{{ url_for('setup_2fa') }}" id="enable-2fa-link" class="btn btn-primary btn-sm">
+          📱 Enable 2FA
+        </a>
+      {% else %}
+        <form method="POST" action="{{ url_for('disable_2fa') }}" id="disable2faForm"
+              onsubmit="return confirm('Are you sure you want to disable 2FA? This will make your account less secure.')">
+          <button type="submit" id="disable-2fa-btn" class="btn btn-danger btn-sm">
+            🚫 Disable 2FA
+          </button>
+        </form>
+      {% endif %}
+
+      <a href="{{ url_for('logout') }}" id="dashboard-logout-btn" class="btn btn-outline btn-sm">
+        🚪 Sign Out
+      </a>
+    </div>
+
+    <!-- Session info footer -->
+    <div style="
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+    ">
+      <div>
+        <p style="font-size:0.75rem;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:3px;">
+          User ID
+        </p>
+        <p style="font-size:0.875rem;color:var(--text-secondary);font-family:monospace;">
+          #{{ user['id'] }}
+        </p>
+      </div>
+      <div>
+        <p style="font-size:0.75rem;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:3px;">
+          Session
+        </p>
+        <p style="font-size:0.875rem;color:var(--success);">● Active</p>
+      </div>
+      <div>
+        <p style="font-size:0.75rem;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:3px;">
+          Password Hashing
+        </p>
+        <p style="font-size:0.875rem;color:var(--text-secondary);">bcrypt (cost=12)</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

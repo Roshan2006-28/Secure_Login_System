@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+
+{% block title %}Setup Two-Factor Authentication{% endblock %}
+{% block meta_description %}Enable TOTP-based Two-Factor Authentication for your SecureAuth account.{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+  <div class="auth-card" style="max-width: 480px;">
+
+    <div class="auth-card-header">
+      <div class="auth-icon" aria-hidden="true">📱</div>
+      <h1>Enable 2FA</h1>
+      <p>Scan the QR code with your authenticator app.</p>
+    </div>
+
+    <!-- Step instructions -->
+    <ol style="
+      list-style: none; padding: 0; margin-bottom: 1.5rem;
+      display: flex; flex-direction: column; gap: 10px;
+    ">
+      <li style="display:flex;align-items:flex-start;gap:10px;">
+        <span style="
+          min-width:24px;height:24px;border-radius:50%;
+          background:rgba(124,58,237,0.2);border:1px solid rgba(124,58,237,0.4);
+          display:flex;align-items:center;justify-content:center;
+          font-size:0.75rem;font-weight:700;color:#a78bfa;
+        ">1</span>
+        <span style="color:var(--text-secondary);font-size:0.875rem;padding-top:2px;">
+          Install <strong style="color:var(--text-primary)">Google Authenticator</strong>,
+          <strong style="color:var(--text-primary)">Authy</strong>, or any TOTP app.
+        </span>
+      </li>
+      <li style="display:flex;align-items:flex-start;gap:10px;">
+        <span style="
+          min-width:24px;height:24px;border-radius:50%;
+          background:rgba(124,58,237,0.2);border:1px solid rgba(124,58,237,0.4);
+          display:flex;align-items:center;justify-content:center;
+          font-size:0.75rem;font-weight:700;color:#a78bfa;
+        ">2</span>
+        <span style="color:var(--text-secondary);font-size:0.875rem;padding-top:2px;">
+          Tap <strong style="color:var(--text-primary)">"+"</strong> or
+          <strong style="color:var(--text-primary)">"Scan QR Code"</strong> in the app.
+        </span>
+      </li>
+      <li style="display:flex;align-items:flex-start;gap:10px;">
+        <span style="
+          min-width:24px;height:24px;border-radius:50%;
+          background:rgba(124,58,237,0.2);border:1px solid rgba(124,58,237,0.4);
+          display:flex;align-items:center;justify-content:center;
+          font-size:0.75rem;font-weight:700;color:#a78bfa;
+        ">3</span>
+        <span style="color:var(--text-secondary);font-size:0.875rem;padding-top:2px;">
+          Scan the code below, then enter the 6-digit code to verify.
+        </span>
+      </li>
+    </ol>
+
+    <!-- QR Code -->
+    <div class="qr-wrapper">
+      <img
+        src="{{ qr_data }}"
+        alt="TOTP QR Code for SecureAuth — scan with your authenticator app"
+        class="qr-image"
+        width="180" height="180"
+        id="qr-code-img"
+      >
+      <p style="color:var(--text-muted);font-size:0.75rem;">
+        Can't scan? Enter this key manually:
+      </p>
+      <div
+        class="secret-code"
+        id="secretCode"
+        title="Click to copy"
+        role="button"
+        tabindex="0"
+        aria-label="Manual entry key — click to copy"
+      >{{ secret }}</div>
+    </div>
+
+    <!-- Verify form -->
+    <form id="verify2faSetupForm" method="POST" action="{{ url_for('setup_2fa') }}" novalidate>
+      <div class="form-group">
+        <label class="form-label" for="otpInput">Verification Code</label>
+        <div class="input-wrapper">
+          <span class="input-icon" aria-hidden="true">🔢</span>
+          <input
+            class="form-input otp-input"
+            type="text"
+            id="otpInput"
+            name="token"
+            placeholder="000000"
+            inputmode="numeric"
+            autocomplete="one-time-code"
+            maxlength="6"
+            required
+            autofocus
+          >
+        </div>
+      </div>
+
+      <button type="submit" id="enable-2fa-btn" class="btn btn-primary mt-2">
+        <span class="btn-text">✅ Enable Two-Factor Auth</span>
+      </button>
+    </form>
+
+    <div class="auth-footer mt-2">
+      <a href="{{ url_for('dashboard') }}" id="skip-2fa-link">Skip for now →</a>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

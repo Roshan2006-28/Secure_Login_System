@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+
+{% block title %}Create Account{% endblock %}
+{% block meta_description %}Register a new secure account with password strength enforcement and optional 2FA.{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+  <div class="auth-card">
+
+    <div class="auth-card-header">
+      <div class="auth-icon" aria-hidden="true">✨</div>
+      <h1>Create Account</h1>
+      <p>Join SecureAuth — your data stays protected.</p>
+    </div>
+
+    <form id="registerForm" method="POST" action="{{ url_for('register') }}" novalidate>
+
+      <!-- Username -->
+      <div class="form-group">
+        <label class="form-label" for="username">Username</label>
+        <div class="input-wrapper">
+          <span class="input-icon" aria-hidden="true">👤</span>
+          <input
+            class="form-input"
+            type="text"
+            id="username"
+            name="username"
+            placeholder="your_username"
+            value="{{ username or '' }}"
+            autocomplete="username"
+            required
+            maxlength="32"
+          >
+        </div>
+      </div>
+
+      <!-- Email -->
+      <div class="form-group">
+        <label class="form-label" for="email">Email Address</label>
+        <div class="input-wrapper">
+          <span class="input-icon" aria-hidden="true">📧</span>
+          <input
+            class="form-input"
+            type="email"
+            id="email"
+            name="email"
+            placeholder="you@example.com"
+            value="{{ email or '' }}"
+            autocomplete="email"
+            required
+          >
+        </div>
+      </div>
+
+      <!-- Password -->
+      <div class="form-group">
+        <label class="form-label" for="password">Password</label>
+        <div class="input-wrapper">
+          <span class="input-icon" aria-hidden="true">🔒</span>
+          <input
+            class="form-input"
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Strong password"
+            autocomplete="new-password"
+            required
+          >
+          <button type="button" class="toggle-password" data-target="password" aria-label="Toggle password visibility">👁️</button>
+        </div>
+
+        <!-- Strength meter -->
+        <div class="strength-meter" id="strengthMeter" aria-live="polite">
+          <div class="strength-bars">
+            <div class="strength-bar"></div>
+            <div class="strength-bar"></div>
+            <div class="strength-bar"></div>
+            <div class="strength-bar"></div>
+          </div>
+          <span class="strength-label">—</span>
+        </div>
+      </div>
+
+      <!-- Confirm Password -->
+      <div class="form-group">
+        <label class="form-label" for="confirm_password">Confirm Password</label>
+        <div class="input-wrapper">
+          <span class="input-icon" aria-hidden="true">🔐</span>
+          <input
+            class="form-input"
+            type="password"
+            id="confirm_password"
+            name="confirm_password"
+            placeholder="Repeat your password"
+            autocomplete="new-password"
+            required
+          >
+          <button type="button" class="toggle-password" data-target="confirm_password" aria-label="Toggle password visibility">👁️</button>
+        </div>
+      </div>
+
+      <button type="submit" id="register-submit-btn" class="btn btn-primary mt-2">
+        <span class="btn-text">🚀 Create My Account</span>
+      </button>
+
+    </form>
+
+    <div class="auth-footer">
+      Already have an account? <a href="{{ url_for('login') }}" id="login-link">Sign in</a>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

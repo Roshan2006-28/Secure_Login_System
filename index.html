@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Home{% endblock %}
+{% block meta_description %}SecureAuth — enterprise-grade login with bcrypt hashed passwords, session management, and Two-Factor Authentication.{% endblock %}
+
+{% block content %}
+<section class="hero" id="hero-section">
+  <div class="hero-content">
+
+    <div class="hero-eyebrow">
+      <span>🔐</span>
+      Enterprise-Grade Security
+    </div>
+
+    <h1>
+      Authentication<br>
+      <span class="gradient-text">Built to Last</span>
+    </h1>
+
+    <p class="hero-sub">
+      Secure your accounts with bcrypt-hashed passwords, SQL-injection-safe storage,
+      session management, and Google Authenticator-compatible 2FA.
+    </p>
+
+    <div class="hero-cta">
+      <a href="{{ url_for('register') }}" id="hero-register-btn" class="btn btn-primary">
+        🚀 Create Account
+      </a>
+      <a href="{{ url_for('login') }}" id="hero-login-btn" class="btn btn-outline">
+        Sign In
+      </a>
+    </div>
+
+    <div class="features-strip">
+      <div class="feature-item"><span>🔑</span> bcrypt Passwords</div>
+      <div class="feature-item"><span>🛡️</span> SQL Injection Safe</div>
+      <div class="feature-item"><span>📱</span> TOTP 2FA</div>
+      <div class="feature-item"><span>🔒</span> Secure Sessions</div>
+    </div>
+
+  </div>
+</section>
+{% endblock %}
